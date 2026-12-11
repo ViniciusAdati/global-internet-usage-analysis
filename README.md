@@ -1,92 +1,43 @@
-# python-plotly-data-analysis
+# Análise do Uso Global da Internet com Python e Plotly
 
+Coleta dados públicos da Wikipédia (usuários de internet e população por país), une as duas bases, calcula a **taxa de penetração da internet** em cada país e gera gráficos interativos com Plotly.
 
+| Top 20 países em usuários de internet | População × usuários × penetração (3D) |
+|:---:|:---:|
+| ![Gráfico de barras 2D](assets/graph-2D.png) | ![Gráfico de dispersão 3D](assets/graph-3D.png) |
 
-Análise de Uso Global da Internet
+## Como funciona
 
-Este projeto realiza a extração de dados da web (web scraping) para coletar informações sobre o uso de internet e população mundial. Em seguida, os dados são limpos, unificados e utilizados para gerar visualizações de dados interativas com a biblioteca Plotly.
+1. **Coleta (web scraping):** `get_internet_data.py` e `get_population_data.py` leem as tabelas da Wikipédia com `pandas.read_html` e salvam CSVs em `data/`.
+   - [List of countries by number of Internet users](https://en.wikipedia.org/wiki/List_of_countries_by_number_of_Internet_users)
+   - [List of countries and dependencies by population](https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_population)
+2. **Tratamento:** `src/main.py` une as bases por país e calcula `Penetration_Rate = Internet_Users / Population × 100`.
+3. **Visualização:** gera dois gráficos HTML interativos em `output/`:
+   - barras com os 20 países com mais usuários de internet;
+   - dispersão 3D com população, usuários e taxa de penetração.
 
+## Tecnologias
 
+Python · pandas · Plotly Express · lxml (usado pelo `pandas.read_html`)
 
-🚀 Como Executar o Projeto
+## Estrutura
 
-Siga os passos abaixo para executar o projeto localmente.
+```
+get_internet_data.py     # coleta usuários de internet por país
+get_population_data.py   # coleta população por país
+src/main.py              # une os dados e gera os gráficos
+create_data_file.py      # exemplo auxiliar: gera uma planilha de vendas fictícia
+assets/                  # capturas dos gráficos
+```
 
+## Como rodar
 
-
-Clone o repositório:
-
-
-
-Bash
-
-
-
-git clone https://github.com/SEU-USUARIO/global-internet-usage-analysis.git
-
-cd global-internet-usage-analysis
-
-Crie e ative o ambiente virtual:
-
-
-
-Bash
-
-
-
-# Criar o ambiente
-
+```bash
 python -m venv venv
-
-
-
-# Ativar (Windows)
-
-.\venv\Scripts\activate
-
-
-
-# Ativar (macOS/Linux)
-
-source venv/bin/activate
-
-Instale as dependências:
-
-(Certifique-se de que seu arquivo requirements.txt está atualizado com o comando: pip freeze > requirements.txt)
-
-
-
-Bash
-
-
-
+.\venv\Scripts\activate        # Windows (no macOS/Linux: source venv/bin/activate)
 pip install -r requirements.txt
 
-Execute os scripts na ordem correta:
-
-
-
-Bash
-
-
-
-# 1. Obter dados de usuários de internet
-
 python get_internet_data.py
-
-
-
-# 2. Obter dados de população
-
 python get_population_data.py
-
-
-
-# 3. Gerar os gráficos
-
-python src/main.py
-
-Visualize os resultados:
-
-Os gráficos interativos (.html) estarão disponíveis na pasta /output.
-
+python src/main.py             # gráficos em output/
+```
